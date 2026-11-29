@@ -5,8 +5,14 @@
   <ol class="publication-list">
     {% for publication in site.data.publications.main %}
     {% assign publication_url = publication.blog | default: publication.page | default: publication.pdf | default: publication.code %}
-    <li class="publication{% unless publication.image or publication.video_embed or publication.animation %} publication-no-image{% endunless %}">
-      {% if publication.animation %}
+    <li class="publication{% unless publication.image or publication.video_src or publication.video_embed or publication.animation %} publication-no-image{% endunless %}">
+      {% if publication.video_src %}
+      <a class="publication-image publication-video publication-video-native" href="{{ publication_url }}" tabindex="-1" aria-hidden="true">
+        <video autoplay muted loop playsinline preload="metadata"{% if publication.video_poster %} poster="{{ publication.video_poster | escape }}"{% endif %} width="200" height="113">
+          <source src="{{ publication.video_src | escape }}" type="video/mp4">
+        </video>
+      </a>
+      {% elsif publication.animation %}
       <div class="publication-image publication-video publication-video-loop">
         <iframe src="{{ publication.animation | relative_url }}?teaser=1" title="{{ publication.title | escape }} — LIBERO decoding animation" width="200" height="200" allow="autoplay"></iframe>
       </div>
@@ -42,6 +48,7 @@
         <div class="publication-links">
           {% if publication.pdf %}<a href="{{ publication.pdf }}">paper</a>{% endif %}
           {% if publication.code %}<a href="{{ publication.code }}">code</a>{% endif %}
+          {% if publication.models %}<a href="{{ publication.models }}">models</a>{% endif %}
           {% if publication.blog %}<a href="{{ publication.blog }}">blog</a>{% elsif publication.page %}<a href="{{ publication.page }}">project page</a>{% endif %}
           {% if publication.bibtex %}<a href="{{ publication.bibtex }}">bibtex</a>{% endif %}
         </div>

@@ -1,5 +1,15 @@
 
 main:
+  - title: "SANA-Robot: Efficient World Action Model with Hybrid Memory"
+    authors: Yuyang Zhao*, <strong>Zekai Li*</strong>, Yicheng Pan, Jiaming Tang, Zhuoyang Zhang, Jiaxu Xing, Moritz Reuss, Quanquan Peng, Junsong Chen, Enze Xie, Zhijian Liu, Song Han
+    conference: "arXiv preprint, 2026."
+    pdf: https://arxiv.org/pdf/2611.28943
+    video_src: https://huggingface.co/datasets/Efficient-Large-Model/Sana-assets/resolve/main/Robot/videos/overview_short.mp4
+    video_poster: https://huggingface.co/datasets/Efficient-Large-Model/Sana-assets/resolve/main/Robot/img/overview_short.jpg
+    code: https://github.com/NVlabs/Sana/tree/robot
+    models: https://huggingface.co/collections/Efficient-Large-Model/sana-robot
+    blog: https://nvlabs.github.io/Sana/Robot/
+
   - title: "FlashVLA: Streaming Action Decoding for Fast and Asynchronous VLA Inference"
     authors: <strong>Zekai Li</strong>, Jiaming Tang, Zhijian Liu
     conference_short: CoRL
